@@ -736,6 +736,15 @@ Create `.env` from the provided template:
 cp .env.example .env
 ```
 
+### LLM Settings
+
+| Variable | Purpose |
+| :--- | :--- |
+| `OPENROUTER_API_KEY` | OpenRouter API key (free key: https://openrouter.ai/keys) |
+| `OPENROUTER_MODEL` | Primary model, e.g. `nvidia/nemotron-3.5-super-vl:free` |
+| `OPENROUTER_FALLBACK_MODELS` | Comma-separated models used when the primary is rate-limited |
+| `LLM_RESPONSES_ENABLED` | `true`: the LLM writes the final customer reply from the conversation and the workflow outcome. `false`: fixed template replies. Human-review replies are never rewritten. |
+
 ### Local SQLite Configuration
 
 ```text
@@ -916,7 +925,7 @@ Host ports can be changed with `API_PORT` and `FRONTEND_PORT`.
 Run the test suite inside the API image:
 
 ```bash
-docker compose run --rm -e CHECKPOINTER_BACKEND=sqlite -e DATABASE_PATH=/tmp/test.db --no-deps api pytest -q
+docker compose run --rm -e CHECKPOINTER_BACKEND=sqlite -e DATABASE_PATH=/tmp/test.db -e LLM_RESPONSES_ENABLED=false --no-deps api pytest -q
 ```
 
 Checkpoint state is stored externally and survives container recreation.
