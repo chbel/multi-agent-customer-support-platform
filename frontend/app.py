@@ -67,7 +67,7 @@ def check_initial_backend_status(api_url: str) -> None:
 
 
 def wake_up_backend(api_url: str) -> bool:
-    with st.spinner("⏳ Waking up backend on Render... Free tier instances take ~30–50s to start from sleep."):
+    with st.spinner("⏳ Checking backend... This can take a few seconds while the API starts."):
         try:
             response = requests.get(f"{api_url}/health", timeout=65)
             if response.status_code == 200:
@@ -81,11 +81,11 @@ def wake_up_backend(api_url: str) -> bool:
                 return False
         except requests.Timeout:
             st.session_state.backend_status = "offline"
-            st.session_state.wake_status_msg = ("error", "⏳ Wake-up timed out (>60s). Render may still be spinning up. Please wait 10-15 seconds and try again.")
+            st.session_state.wake_status_msg = ("error", "⏳ Wake-up timed out (>60s). The API may still be starting. Please wait 10-15 seconds and try again.")
             return False
         except requests.RequestException as e:
             st.session_state.backend_status = "offline"
-            st.session_state.wake_status_msg = ("error", f"❌ Could not reach backend: {e}. Please check the API URL or wait for Render to finish starting.")
+            st.session_state.wake_status_msg = ("error", f"❌ Could not reach backend: {e}. Please check the API URL or make sure the API container is running.")
             return False
 
 
@@ -250,10 +250,10 @@ def show_login_page(api_url: str) -> None:
     st.caption("Please log in or create an account to continue.")
     st.divider()
 
-    # Informative Render free tier wake-up card
+    # Backend availability hint
     with st.container():
         st.info(
-            "💡 **Using Render Free Tier?** Inactive backends automatically sleep after 15 minutes. "
+            "💡 **Backend not responding?** The API may still be starting. "
             "If login or registration takes too long or fails, click **'⚡ Wake Up Backend'** below or in the sidebar.",
             icon="ℹ️",
         )
@@ -289,7 +289,7 @@ def show_login_page(api_url: str) -> None:
                     if ok:
                         st.rerun()
                     elif msg == "server_sleeping":
-                        st.error("⚠️ Backend is not responding! The server is likely asleep on Render.")
+                        st.error("⚠️ Backend is not responding! The API may be starting or stopped.")
                         st.info("👉 Click **'⚡ Wake Up Backend'** above or in the sidebar, wait ~30-50 seconds, then try again.")
                     else:
                         st.error(msg)
@@ -309,7 +309,7 @@ def show_login_page(api_url: str) -> None:
                     if ok:
                         st.rerun()
                     elif msg == "server_sleeping":
-                        st.error("⚠️ Backend is not responding! The server is likely asleep on Render.")
+                        st.error("⚠️ Backend is not responding! The API may be starting or stopped.")
                         st.info("👉 Click **'⚡ Wake Up Backend'** above or in the sidebar, wait ~30-50 seconds, then try again.")
                     else:
                         st.error(msg)
@@ -331,11 +331,11 @@ with st.sidebar:
     st.caption("SERVER STATUS")
     render_status_badge()
 
-    if st.button("⚡ Wake Up Backend", key="sidebar_wake_btn", use_container_width=True, help="Pings Render backend to wake it from sleep"):
+    if st.button("⚡ Wake Up Backend", key="sidebar_wake_btn", use_container_width=True, help="Pings the backend /health endpoint"):
         wake_up_backend(api_url)
         st.rerun()
 
-    st.caption("Render free tier sleeps after 15m of inactivity. Waking up takes ~30–50s.")
+    st.caption("Use this to check that the API is reachable.")
 
     if st.session_state.token:
         st.divider()
@@ -469,7 +469,7 @@ else:
 
                 except (requests.Timeout, requests.ConnectionError):
                     st.session_state.backend_status = "offline"
-                    st.error("⚠️ **Backend is not responding or timed out.** The server may have gone to sleep on Render.")
+                    st.error("⚠️ **Backend is not responding or timed out.** The API may be starting or stopped.")
                     st.info("👉 Click **'⚡ Wake Up Backend'** in the sidebar to wake up the server, then click 'Resume Workflow' again.")
                 except requests.RequestException as exc:
                     st.error(f"API request failed: {exc}")
@@ -513,7 +513,7 @@ else:
 
             except (requests.Timeout, requests.ConnectionError):
                 st.session_state.backend_status = "offline"
-                st.error("⚠️ **Backend is not responding or timed out.** The server may have gone to sleep on Render.")
+                st.error("⚠️ **Backend is not responding or timed out.** The API may be starting or stopped.")
                 st.info("👉 Click **'⚡ Wake Up Backend'** in the sidebar to wake up the server, then re-send your message.")
             except requests.RequestException as exc:
                 st.error(f"API request failed: {exc}")
