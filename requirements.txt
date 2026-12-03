@@ -1,7 +1,7 @@
 langgraph
 langgraph-checkpoint-sqlite
 langgraph-checkpoint-postgres
-langchain-groq
+langchain-openai
 python-dotenv
 pydantic
 pytest

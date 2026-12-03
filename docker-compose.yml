@@ -27,7 +27,9 @@ services:
       - "${API_PORT:-8000}:8000"
 
     environment:
-      GROQ_API_KEY: ${GROQ_API_KEY}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY}
+      OPENROUTER_MODEL: ${OPENROUTER_MODEL:-}
+      OPENROUTER_FALLBACK_MODELS: ${OPENROUTER_FALLBACK_MODELS:-}
       CHECKPOINTER_BACKEND: ${CHECKPOINTER_BACKEND:-postgres}
       DATABASE_PATH: /data/support_checkpoints.db
       DATABASE_URL: ${DATABASE_URL:-postgresql://${POSTGRES_USER:-support}:${POSTGRES_PASSWORD:-support}@db:5432/${POSTGRES_DB:-support}}

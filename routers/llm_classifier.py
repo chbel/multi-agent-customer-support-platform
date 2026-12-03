@@ -86,7 +86,8 @@ def llm_classify_intent(state: SupportState) -> dict:
         llm = get_llm()
 
         structured_llm = llm.with_structured_output(
-            IntentClassification
+            IntentClassification,
+            method="function_calling",
         )
 
         chain = CLASSIFICATION_PROMPT | structured_llm
