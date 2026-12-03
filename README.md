@@ -4,24 +4,24 @@
 
 ### *Autonomous, Stateful & Production-Grade Multi-Domain Agentic AI with LangGraph*
 
-[![Python](https://img.shields.io/badge/Python-3.11%20%7C%203.12-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
+[![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
 [![LangGraph](https://img.shields.io/badge/LangGraph-State%20Machine-FF4B4B?style=for-the-badge&logo=langchain&logoColor=white)](https://langchain-ai.github.io/langgraph/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-REST%20API-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-Interactive%20UI-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io/)
-[![PostgreSQL](https://img.shields.io/badge/Neon-PostgreSQL%20Pool-336791?style=for-the-badge&logo=postgresql&logoColor=white)](https://neon.tech/)
-[![Docker](https://img.shields.io/badge/Docker-Multi--Arch%20amd64%20%7C%20arm64-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://hub.docker.com/u/chebil22)
-[![CI/CD](https://img.shields.io/badge/CI%2FCD-Tests%20Passing%20(62%2F62)-brightgreen?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/chebil22/multi-agent-customer-support-platform/actions)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-336791?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![OpenRouter](https://img.shields.io/badge/LLM-OpenRouter-6566F1?style=for-the-badge)](https://openrouter.ai/)
+[![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://docs.docker.com/compose/)
+[![CI](https://github.com/chbel/multi-agent-customer-support-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/chbel/multi-agent-customer-support-platform/actions/workflows/ci.yml)
 
 <p align="center">
-  <a href="https://multi-agent-customer-support-platform-frontend.onrender.com"><b>🚀 Launch Live Application</b></a> •
+  <a href="#quick-start-docker-compose"><b>🚀 Quick Start</b></a> •
   <a href="./docs/FULL_PROJECT_DOCUMENTATION.md"><b>📖 Master Documentation</b></a> •
-  <a href="https://multi-agent-customer-support-platform-4960.onrender.com/docs"><b>📑 Interactive Swagger API</b></a> •
-  <a href="https://hub.docker.com/u/chebil22"><b>📦 Docker Hub Images</b></a>
+  <a href="./docs/API_REFERENCE.md"><b>📑 API Reference</b></a>
 </p>
 
 ---
 
-> 💡 **An enterprise-ready, stateful customer support platform** engineered with **LangGraph hierarchical state machines**, **sub-millisecond hybrid intent routing**, **multi-entity slot memory**, and **resilient Human-in-the-Loop (HITL) interrupt execution** backed by managed Neon PostgreSQL.
+> 💡 **An enterprise-ready, stateful customer support platform** engineered with **LangGraph hierarchical state machines**, **sub-millisecond hybrid intent routing**, **multi-entity slot memory**, and **resilient Human-in-the-Loop (HITL) interrupt execution** backed by PostgreSQL.
 
 </div>
 
@@ -36,32 +36,30 @@
 | 🔀 **Domain Subgraphs** | Isolated Billing, Technical, Account & General subgraphs | Modular business logic; zero monolithic prompt degradation |
 | 🎯 **Multi-Entity Slot Memory** | Tracks `#REF-99214` and `#ORD-7842` across topics | Eliminates entity confusion across interleaved conversation turns |
 | 🛡️ **Zero-Risk HITL Escalation** | Halts on fraud, unauthorized charges, or account takeovers | Freezes execution via native `interrupt()` until supervisor signs off |
-| 🔄 **Durable Cloud Persistence** | Dual SQLite (dev) and Neon PostgreSQL (prod) connection pool | Interrupted tickets survive server redeployments and restarts |
-| 🐳 **Multi-Platform Docker** | Automated GitHub Actions CI/CD to Docker Hub | Native container support for both `linux/amd64` and `linux/arm64` |
+| 🔄 **Durable Persistence** | Dual SQLite (dev) and PostgreSQL connection pool | Interrupted tickets survive server redeployments and restarts |
+| 🐳 **Containerized Stack** | Docker Compose stack with bundled PostgreSQL | One command to run frontend, API and database |
 
 ---
 
-## 🌐 Live Deployments & Cloud Services
+## Quick Start (Docker Compose)
 
-| Service | Access Link | Description |
-| :--- | :--- | :--- |
-| **Streamlit Web Application** | [multi-agent-customer-support-platform-frontend.onrender.com](https://multi-agent-customer-support-platform-frontend.onrender.com) | Interactive chat UI with conversation history, multi-thread drawer, and supervisor review panel. |
-| **FastAPI Backend Gateway** | [multi-agent-customer-support-platform-4960.onrender.com](https://multi-agent-customer-support-platform-4960.onrender.com) | Production REST API orchestrating the LangGraph engine and Neon database pool. |
-| **Swagger Interactive API Docs** | [multi-agent-customer-support-platform-4960.onrender.com/docs](https://multi-agent-customer-support-platform-4960.onrender.com/docs) | OpenAPI interactive explorer and endpoint testing. |
-
-> ℹ️ *Note: Deployed on Render free-tier services. Inactive instances spin down after 15 minutes. Use the frontend's **⚡ Wake Up Backend** button to ping `/health` and wake the instance.*
-
-## 🐳 Container Images & Repository
-
-- **GitHub Repository**: [github.com/chbel/multi-agent-customer-support-platform](https://github.com/chbel/multi-agent-customer-support-platform.git)
-- **FastAPI Docker Image**: [`chebil/multi-agent-customer-support-platform-api`](https://hub.docker.com/r/chebil22/multi-agent-customer-support-platform-api)
-- **Frontend Docker Image**: [`chebil/multi-agent-customer-support-platform-frontend`](https://hub.docker.com/r/chebil22/multi-agent-customer-support-platform-frontend)
-
-Both container images are published as multi-platform images with automated builds for:
-```text
-linux/amd64
-linux/arm64
+```bash
+git clone https://github.com/chbel/multi-agent-customer-support-platform.git
+cd multi-agent-customer-support-platform
+cp .env.example .env        # set OPENROUTER_API_KEY (free key: https://openrouter.ai/keys)
+docker compose up -d --build
 ```
+
+| Service | URL |
+| :--- | :--- |
+| Streamlit web app | http://localhost:8501 (login: `admin` / `DEFAULT_ADMIN_PASSWORD` from `.env`) |
+| FastAPI backend | http://localhost:8000 |
+| Swagger API docs | http://localhost:8000/docs |
+
+Docker Compose runs three containers: `frontend` (Streamlit), `api` (FastAPI + LangGraph) and `db` (PostgreSQL 16, data kept in the `postgres_data` volume).
+
+- **GitHub repository**: [github.com/chbel/multi-agent-customer-support-platform](https://github.com/chbel/multi-agent-customer-support-platform)
+- **Docker images** (built by Compose): `${DOCKERHUB_USERNAME}/customer-support-agent-api` and `${DOCKERHUB_USERNAME}/customer-support-agent-frontend`
 
 ## Documentation Suite
 
@@ -72,7 +70,7 @@ Comprehensive technical and operational documentation is available in the [`docs
 - 🔀 **[Workflows & Subgraphs (`docs/WORKFLOWS.md`)](./docs/WORKFLOWS.md)**: Detailed breakdown of the Billing, Technical, Account, and General subgraphs, and multi-entity slot resolution.
 - 🧑‍💻 **[Human-in-the-Loop Guide (`docs/HUMAN_IN_THE_LOOP.md`)](./docs/HUMAN_IN_THE_LOOP.md)**: Complete guide to native LangGraph `interrupt()` execution, snapshot persistence across server restarts, and supervisor resumption.
 - 🔌 **[API Reference (`docs/API_REFERENCE.md`)](./docs/API_REFERENCE.md)**: Full REST API specification, JWT authentication, request/response JSON schemas, and status codes.
-- 🚢 **[Deployment & DevOps (`docs/DEPLOYMENT_AND_DEVOPS.md`)](./docs/DEPLOYMENT_AND_DEVOPS.md)**: Multi-platform Docker, GitHub Actions CI/CD, Render cloud deployment, Neon DB, and cold-start resilience.
+- 🚢 **[Deployment & DevOps (`docs/DEPLOYMENT_AND_DEVOPS.md`)](./docs/DEPLOYMENT_AND_DEVOPS.md)**: Docker, Docker Compose and GitHub Actions CI/CD.
 
 ## Features
 
@@ -102,9 +100,8 @@ Comprehensive technical and operational documentation is available in the [`docs
 - Application logging
 - Dockerized API and frontend services
 - Docker Compose orchestration
-- Multi-platform Docker images for AMD64 and ARM64 systems
-- Public cloud deployment using Render
-- Managed PostgreSQL persistence using Neon
+- PostgreSQL persistence (bundled Compose service or any external database)
+- LLM fallback through OpenRouter (free models supported)
 
 ## High-Level Architecture
 
@@ -115,12 +112,12 @@ Comprehensive technical and operational documentation is available in the [`docs
                                  |
                                  v
                      Streamlit Frontend Service
-                         Render Web Service
+                         Docker container
                                  |
-                                 | HTTPS
+                                 | HTTP
                                  v
                        FastAPI Backend Service
-                         Render Web Service
+                         Docker container
                                  |
                                  v
                        LangGraph Parent Graph
@@ -183,7 +180,7 @@ Comprehensive technical and operational documentation is available in the [`docs
 
                                  |
                                  v
-                         Neon PostgreSQL
+                         PostgreSQL
                     Persistent LangGraph Checkpoints
 ```
 
@@ -197,7 +194,7 @@ Browser
    v
 Streamlit Frontend
    |
-   | HTTPS / REST
+   | HTTP / REST
    v
 FastAPI Backend
    |
@@ -219,58 +216,27 @@ Support Resolution       interrupt() / resume
                      |                     |
                      v                     v
                   SQLite              PostgreSQL
-             Local Development     Production Deployment
+             SQLite (local)        PostgreSQL (Docker)
                                           |
                                           v
-                                  Neon PostgreSQL
+                                  PostgreSQL
 ```
 
 The Streamlit frontend acts as a thin API client and never directly invokes the LangGraph application.
 
 This separation allows the backend agent system to be consumed by other clients without changing the graph implementation.
 
-## Production Deployment Architecture
-
-The publicly deployed application uses separate frontend and backend services.
-
-```text
-                           Internet
-                              |
-                              v
-                   Streamlit Frontend
-                        Render
-                              |
-                              | HTTPS
-                              v
-                     FastAPI REST API
-                        Render
-                              |
-                              v
-                     LangGraph Workflows
-                              |
-                              v
-                 PostgreSQL LangGraph Saver
-                              |
-                              | TLS Connection
-                              v
-                      Neon PostgreSQL
-                              |
-                              v
-               Persistent Workflow Checkpoints
-```
-
-### Production Components
+## Components
 
 | Component | Technology | Responsibility |
 |---|---|---|
-| Frontend | Streamlit on Render | Customer chat interface and human-review UI |
-| Backend | FastAPI on Render | REST API and LangGraph execution |
+| Frontend | Streamlit (Docker) | Customer chat interface and human-review UI |
+| Backend | FastAPI (Docker) | REST API and LangGraph execution |
 | Agent Orchestration | LangGraph | Stateful workflow execution and routing |
 | LLM | OpenRouter API | Ambiguous intent classification |
-| Production Persistence | Neon PostgreSQL | Durable LangGraph checkpoints |
+| Persistence | PostgreSQL 16 (Compose `db` service) | Durable LangGraph checkpoints, users and threads |
 | Local Persistence | SQLite | Lightweight local checkpoint backend |
-| Containers | Docker | Reproducible application packaging |
-| Container Registry | Docker Hub | Published multi-platform images |
+| Containers | Docker Compose | Reproducible application packaging |
 | Testing | Pytest | Classifier, workflow, HITL, and API verification |
 
 ## Routing Strategy
@@ -504,7 +470,7 @@ LangGraph
 PostgresSaver
     |
     v
-Neon PostgreSQL
+PostgreSQL
 ```
 
 Benefits:
@@ -548,62 +514,6 @@ SqliteSaver      PostgresSaver
 ```
 
 This keeps the graph implementation independent from the persistence infrastructure.
-
-## Production Persistence Verification
-
-Production checkpoint persistence was verified against the deployed Render API and Neon PostgreSQL database.
-
-The verification flow:
-
-```text
-Submit Technical Request
-          |
-          v
-Technical Workflow Cannot Resolve Issue
-          |
-          v
-LangGraph interrupt()
-          |
-          v
-API Returns human_review_required
-          |
-          v
-Checkpoint Persisted in Neon PostgreSQL
-          |
-          v
-Retrieve Thread Status
-          |
-          v
-Human Review Submitted
-          |
-          v
-Command(resume=...)
-          |
-          v
-Workflow Completes
-          |
-          v
-Restart API Service
-          |
-          v
-Retrieve Same thread_id
-          |
-          v
-Completed State Successfully Recovered
-```
-
-Verified production response after API service restart:
-
-```json
-{
-  "thread_id": "customer-32211228",
-  "status": "completed",
-  "response": "A human support engineer reviewed the issue and will investigate it further.",
-  "interrupt_data": null
-}
-```
-
-This confirms that workflow state is persisted externally and is not tied to the lifecycle of the Render container.
 
 ## Conversation Threads
 
@@ -663,7 +573,6 @@ It does not directly import or invoke the LangGraph application.
 - Human support response input
 - Resume interrupted workflows
 - Configurable backend API URL
-- Public cloud deployment
 
 ## REST API
 
@@ -862,7 +771,7 @@ Never commit the real `.env` file or expose API keys and database credentials.
 Clone the repository:
 
 ```bash
-git clone https://github.com/chebil22/multi-agent-customer-support-platform.git
+git clone https://github.com/chbel/multi-agent-customer-support-platform.git
 cd multi-agent-customer-support-platform
 ```
 
@@ -1012,24 +921,23 @@ docker compose run --rm -e CHECKPOINTER_BACKEND=sqlite -e DATABASE_PATH=/tmp/tes
 
 Checkpoint state is stored externally and survives container recreation.
 
-## Run Using Published Docker Images
+## Run Using Docker Hub Images
 
-Pull the images:
+Push the images built by Compose to your Docker Hub account (set `DOCKERHUB_USERNAME` in `.env` first):
 
 ```bash
-docker pull chebil22/multi-agent-customer-support-platform-api:latest
-
-docker pull chebil22/multi-agent-customer-support-platform-frontend:latest
+docker login
+docker compose build api frontend
+docker compose push api frontend
 ```
 
-The images support:
+On another machine, pull them:
 
-```text
-linux/amd64
-linux/arm64
+```bash
+docker pull <dockerhub-username>/customer-support-agent-api:latest
+
+docker pull <dockerhub-username>/customer-support-agent-frontend:latest
 ```
-
-Docker automatically selects the appropriate image for the host architecture.
 
 Create a network:
 
@@ -1056,7 +964,7 @@ docker run -d \
   -e CHECKPOINTER_BACKEND=sqlite \
   -e DATABASE_PATH=/data/support_checkpoints.db \
   -v customer-support-data:/data \
-  chebil22/multi-agent-customer-support-platform-api:latest
+  <dockerhub-username>/customer-support-agent-api:latest
 ```
 
 ### Run the API with PostgreSQL
@@ -1069,7 +977,7 @@ docker run -d \
   -e OPENROUTER_API_KEY=your_real_openrouter_api_key \
   -e CHECKPOINTER_BACKEND=postgres \
   -e DATABASE_URL=your_postgresql_connection_string \
-  chebil22/multi-agent-customer-support-platform-api:latest
+  <dockerhub-username>/customer-support-agent-api:latest
 ```
 
 ### Run the Frontend
@@ -1080,7 +988,7 @@ docker run -d \
   --network customer-support-network \
   -p 8501:8501 \
   -e API_URL=http://customer-support-api:8000 \
-  chebil22/multi-agent-customer-support-platform-frontend:latest
+  <dockerhub-username>/customer-support-agent-frontend:latest
 ```
 
 Open:
@@ -1096,51 +1004,6 @@ docker stop customer-support-frontend customer-support-api
 
 docker rm customer-support-frontend customer-support-api
 ```
-
-## Public Cloud Deployment
-
-The application is publicly deployed using Render.
-
-### Backend Service
-
-The FastAPI backend runs as a Docker-based Render Web Service.
-
-Production configuration:
-
-```text
-CHECKPOINTER_BACKEND=postgres
-DATABASE_URL=<Neon PostgreSQL connection string>
-OPENROUTER_API_KEY=<OpenRouter API key>
-LOG_LEVEL=INFO
-```
-
-Health check:
-
-```text
-/health
-```
-
-The backend binds to the port provided by the Render `PORT` environment variable.
-
-### Frontend Service
-
-The Streamlit frontend runs as a separate Docker-based Render Web Service.
-
-Configuration:
-
-```text
-API_URL=https://multi-agent-customer-support-platform-4960.onrender.com
-```
-
-The frontend communicates with the deployed backend over HTTPS.
-
-### Production Database
-
-Neon PostgreSQL is used as the external production checkpoint store.
-
-This is necessary because Render free-tier containers use ephemeral local filesystems and do not provide persistent disks.
-
-Using external PostgreSQL persistence ensures LangGraph checkpoints survive API container restarts and redeployments.
 
 ## Run Tests
 
@@ -1192,7 +1055,6 @@ Current test status:
 
 - SQLite
 - PostgreSQL
-- Neon
 - LangGraph SQLite Checkpointer
 - LangGraph PostgreSQL Checkpointer
 
@@ -1213,34 +1075,6 @@ Current test status:
 - Docker Buildx
 - Multi-platform OCI images
 - Docker Hub
-- Render
-
-## Docker Image Architecture Support
-
-Both published Docker images provide native variants for AMD64 and ARM64.
-
-```text
-multi-agent-customer-support-platform-api:latest
-        |
-        +── linux/amd64
-        |
-        └── linux/arm64
-
-
-multi-agent-customer-support-platform-frontend:latest
-        |
-        +── linux/amd64
-        |
-        └── linux/arm64
-```
-
-This allows the application to run natively on:
-
-- Intel/AMD Linux systems
-- Windows systems using Linux containers
-- Intel-based Macs
-- Apple Silicon Macs
-- ARM64 Linux systems
 
 ## Engineering Decisions
 
@@ -1282,27 +1116,13 @@ Human responses resume execution from saved graph state rather than restarting t
 
 Production PostgreSQL checkpointing ensures workflow state remains available even when the API container is restarted or redeployed.
 
-### External Persistence for Ephemeral Containers
+## Verification
 
-The deployed backend does not rely on the Render container filesystem for production checkpoint persistence.
-
-Neon PostgreSQL stores workflow state externally.
-
-This allows state recovery independently of the lifecycle of the application container.
-
-### Multi-Platform Container Images
-
-Separate AMD64 and ARM64 image variants are published behind a single `latest` manifest.
-
-Docker automatically selects the correct image variant for the host platform.
-
-## Production Verification
-
-The deployed system was tested end-to-end.
+The Docker Compose stack was tested end-to-end.
 
 Verified behaviors:
 
-- Public Streamlit frontend successfully communicates with the deployed FastAPI API
+- Streamlit frontend successfully communicates with the FastAPI API
 - Health endpoint returns a successful response
 - Deterministic routing processes clear customer requests
 - Human-review-required workflows pause using `interrupt()`
@@ -1311,24 +1131,24 @@ Verified behaviors:
 - Completed workflow state is persisted in PostgreSQL
 - Conversation status can be retrieved using `thread_id`
 - Checkpoint state survives API service restart
-- Completed conversations are successfully recovered from Neon PostgreSQL after container restart
+- Completed conversations are successfully recovered from PostgreSQL after container restart
 
 ## Current Limitations
 
-This project is designed to demonstrate Agentic AI architecture, LangGraph workflow orchestration, HITL execution, persistence, containerization, and cloud deployment.
+This project is designed to demonstrate Agentic AI architecture, LangGraph workflow orchestration, HITL execution, persistence, and containerization.
 
 Current limitations:
 
 - Deterministic classifiers use keyword matching rather than trained production intent-classification models.
 - Domain subgraphs do not independently resolve all ambiguous follow-up requests using conversation history.
 - The application does not provide an authenticated support-agent dashboard.
-- Authentication and authorization are not implemented.
+- Free OpenRouter models are rate-limited; fallback models are configured via `OPENROUTER_FALLBACK_MODELS`.
+- Authentication uses JWT with a single seeded admin user; there is no role-based authorization.
 - Rate limiting is not implemented.
 - Distributed tracing and production observability are not implemented.
 - The Streamlit UI stores visible messages in session state instead of reconstructing complete conversation history from the backend.
 - Starting a new conversation does not delete previously persisted checkpoints.
 - Human-review operations are not protected by role-based access control.
-- Render free-tier services may experience cold-start latency after periods of inactivity.
 - The application is deployed as a single backend instance and does not demonstrate horizontal scaling.
 
 ## Learning Goals Demonstrated
@@ -1367,7 +1187,6 @@ This project demonstrates practical understanding of:
 - Docker Compose orchestration
 - Persistent external state
 - Multi-platform Docker image publishing
-- Public cloud deployment
 - Ephemeral container architecture
 - Managed PostgreSQL integration
 
