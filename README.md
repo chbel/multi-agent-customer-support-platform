@@ -32,7 +32,7 @@
 | Pillar | Capability | Technical Advantage |
 | :--- | :--- | :--- |
 | ⚡ **Sub-Millisecond Fast-Path** | Deterministic token & regex matching for routine queries | Instant response time at **\$0.00 token cost** |
-| 🧠 **Structured LLM Fallback** | Groq Llama-3.3-70B with Pydantic JSON schema output | Context-aware disambiguation with conversation history |
+| 🧠 **Structured LLM Fallback** | OpenRouter models (free tier supported) with Pydantic structured output | Context-aware disambiguation with conversation history |
 | 🔀 **Domain Subgraphs** | Isolated Billing, Technical, Account & General subgraphs | Modular business logic; zero monolithic prompt degradation |
 | 🎯 **Multi-Entity Slot Memory** | Tracks `#REF-99214` and `#ORD-7842` across topics | Eliminates entity confusion across interleaved conversation turns |
 | 🛡️ **Zero-Risk HITL Escalation** | Halts on fraud, unauthorized charges, or account takeovers | Freezes execution via native `interrupt()` until supervisor signs off |
@@ -266,7 +266,7 @@ The publicly deployed application uses separate frontend and backend services.
 | Frontend | Streamlit on Render | Customer chat interface and human-review UI |
 | Backend | FastAPI on Render | REST API and LangGraph execution |
 | Agent Orchestration | LangGraph | Stateful workflow execution and routing |
-| LLM | Groq API | Ambiguous intent classification |
+| LLM | OpenRouter API | Ambiguous intent classification |
 | Production Persistence | Neon PostgreSQL | Durable LangGraph checkpoints |
 | Local Persistence | SQLite | Lightweight local checkpoint backend |
 | Containers | Docker | Reproducible application packaging |
@@ -830,7 +830,7 @@ cp .env.example .env
 ### Local SQLite Configuration
 
 ```text
-GROQ_API_KEY=your_real_groq_api_key
+OPENROUTER_API_KEY=your_real_openrouter_api_key
 
 CHECKPOINTER_BACKEND=sqlite
 
@@ -844,7 +844,7 @@ LOG_LEVEL=INFO
 ### PostgreSQL Configuration
 
 ```text
-GROQ_API_KEY=your_real_groq_api_key
+OPENROUTER_API_KEY=your_real_openrouter_api_key
 
 CHECKPOINTER_BACKEND=postgres
 
@@ -898,7 +898,7 @@ Create and configure `.env`:
 cp .env.example .env
 ```
 
-Add your Groq API key and select the desired checkpoint backend.
+Add your OpenRouter API key and select the desired checkpoint backend.
 
 ## Run the CLI Application
 
@@ -1052,7 +1052,7 @@ docker run -d \
   --name customer-support-api \
   --network customer-support-network \
   -p 8000:8000 \
-  -e GROQ_API_KEY=your_real_groq_api_key \
+  -e OPENROUTER_API_KEY=your_real_openrouter_api_key \
   -e CHECKPOINTER_BACKEND=sqlite \
   -e DATABASE_PATH=/data/support_checkpoints.db \
   -v customer-support-data:/data \
@@ -1066,7 +1066,7 @@ docker run -d \
   --name customer-support-api \
   --network customer-support-network \
   -p 8000:8000 \
-  -e GROQ_API_KEY=your_real_groq_api_key \
+  -e OPENROUTER_API_KEY=your_real_openrouter_api_key \
   -e CHECKPOINTER_BACKEND=postgres \
   -e DATABASE_URL=your_postgresql_connection_string \
   chebil22/multi-agent-customer-support-platform-api:latest
@@ -1110,7 +1110,7 @@ Production configuration:
 ```text
 CHECKPOINTER_BACKEND=postgres
 DATABASE_URL=<Neon PostgreSQL connection string>
-GROQ_API_KEY=<Groq API key>
+OPENROUTER_API_KEY=<OpenRouter API key>
 LOG_LEVEL=INFO
 ```
 
@@ -1178,7 +1178,7 @@ Current test status:
 
 ### LLM Integration
 
-- Groq LLM API
+- OpenRouter LLM API (OpenAI-compatible)
 - GPT-OSS 120B
 - Structured Output
 
