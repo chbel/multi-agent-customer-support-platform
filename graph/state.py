@@ -99,4 +99,6 @@ class SupportState(TypedDict, total=False):
 
     messages: Annotated[list[AnyMessage], add_messages]
 
+    human_reviewed: bool
+
     response: str

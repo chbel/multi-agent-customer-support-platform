@@ -20,4 +20,5 @@ def human_support_workflow(state: SupportState) -> dict:
     return {
         "response": str(human_decision),
         "escalation_required": False,
+        "human_reviewed": True,
     }

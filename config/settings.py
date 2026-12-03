@@ -26,6 +26,13 @@ LOG_LEVEL = os.getenv(
     "INFO",
 ).upper()
 
+# ── LLM-generated customer responses ──────────────────────────────────────────
+
+LLM_RESPONSES_ENABLED = os.getenv(
+    "LLM_RESPONSES_ENABLED",
+    "false",
+).lower() in ("1", "true", "yes")
+
 # ── JWT authentication ────────────────────────────────────────────────────────
 
 JWT_SECRET_KEY = os.getenv(
